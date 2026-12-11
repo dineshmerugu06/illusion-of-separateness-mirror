@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Illusion of Separateness</title>
+<meta name="description" content="An interactive exploration. The line around you is a useful drawing. What if it isn't a fact?">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#intro">Skip to story</a>
+
+<!-- Loading screen -->
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader-inner">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="loader-title">The Illusion of Separateness</p>
+    <p class="loader-sub">Gathering light&hellip;</p>
+    <button id="loader-reload" type="button">Reload</button>
+  </div>
+</div>
+
+<!-- Fixed WebGL canvas (procedural particle systems, own code) -->
+<canvas id="gl" aria-label="A dark nebula with two particle hands reaching toward each other" role="img"></canvas>
+<!-- 2D morph canvas for The Web chapter (neuron -> mycelium -> galaxy) -->
+<canvas id="morph" aria-hidden="true"></canvas>
+<!-- Orange scan line for The Edge -->
+<div id="scanline" aria-hidden="true"></div>
+
+<!-- Hairline frame -->
+<div id="frame" aria-hidden="true">
+  <span class="tick tl"></span><span class="tick tr"></span>
+  <span class="tick bl"></span><span class="tick br"></span>
+  <span class="frame-line"></span>
+</div>
+
+<!-- Header -->
+<header id="site-header">
+  <a class="brand" href="#hero">The story</a>
+  <a class="chapter-link" href="#intro" id="chapter-link">Intro</a>
+  <div class="header-right">
+    <button id="chapters-btn" type="button" aria-expanded="false" aria-controls="chapters-menu">Chapters <span aria-hidden="true">+</span></button>
+  </div>
+</header>
+
+<!-- Chapters menu -->
+<nav id="chapters-menu" aria-label="Chapters" hidden>
+  <button id="chapters-close" type="button" aria-label="Close chapters menu">&times;</button>
+  <p class="menu-eyebrow">Chapters</p>
+  <ol>
+    <li><a href="#intro"><span>01</span> Intro</a></li>
+    <li><a href="#edge"><span>02</span> The Edge</a></li>
+    <li><a href="#breath"><span>03</span> The Breath</a></li>
+    <li><a href="#water"><span>04</span> The Water</a></li>
+    <li><a href="#stars"><span>05</span> The Stars</a></li>
+    <li><a href="#web"><span>06</span> The Web</a></li>
+  </ol>
+  <details id="credits">
+    <summary>Credits</summary>
+    <p>This mirror is built in own code as training. All visuals are procedural point clouds standing in for the original models; no original assets, models, shaders or fonts were copied.</p>
+    <p>The original experience credits: Galaxy &mdash; Lo&iuml;c Norgeot, CC BY 4.0; 3D head &mdash; Lee Perry-Smith / Infinite, CC BY 3.0; Lungs &mdash; valchanov, CC BY 4.0; Hand mesh &mdash; WebXR Input Profiles.</p>
+  </details>
+</nav>
+
+<button id="sound-btn" type="button" aria-pressed="false">Sound off</button>
+
+<main id="main">
+  <!-- HERO -->
+  <section id="hero" aria-label="The illusion of separateness">
+    <div class="hero-text">
+      <h1><span class="script-cap">T</span>he illusion<br>of separateness.</h1>
+      <p class="hero-body">The line around you is a useful drawing.<br>What if it isn&rsquo;t a fact?</p>
+    </div>
+    <a class="cta" href="#intro">Explore the story <span aria-hidden="true">&nearr;</span></a>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- 01 INTRO -->
+  <section id="intro" class="chapter" aria-label="Intro — Draw a line around yourself">
+    <div class="beat title-beat">
+      <p class="eyebrow">01 &middot; Intro</p>
+      <h2><span class="script-cap">D</span>raw a line around yourself.</h2>
+    </div>
+    <div class="beat trace-beat">
+      <div class="trace-panel">
+        <canvas id="trace-canvas" width="520" height="520" aria-label="Trace around the face"></canvas>
+        <div class="trace-face" aria-hidden="true"></div>
+        <p class="trace-hint" id="trace-hint">Trace around the face &mdash; or scroll to continue.</p>
+        <p class="trace-progress" id="trace-progress" role="status">0% traced</p>
+        <div class="trace-actions">
+          <button id="trace-keyboard" type="button">Draw with keyboard</button>
+          <button id="trace-reset" type="button">Start over</button>
+        </div>
+        <p class="trace-keys" id="trace-keys" hidden>Arrow keys move the dot &middot; hold Space to draw &middot; Enter when done</p>
+      </div>
+    </div>
+    <div class="beat"><p class="beat-line">Inside. Outside.</p></div>
+    <div class="beat"><p class="beat-line">The line feels real because you drew it.</p></div>
+    <div class="beat"><p class="beat-line big">Let&rsquo;s check.</p></div>
+  </section>
+
+  <!-- 02 THE EDGE -->
+  <section id="edge" class="chapter" aria-label="The Edge — Look closer at the line">
+    <div class="beat title-beat">
+      <p class="eyebrow">02 &middot; The Edge</p>
+      <h2><span class="script-cap">L</span>ook closer at the line.</h2>
+    </div>
+    <div class="beat"><p class="beat-line">Skin.</p></div>
+    <div class="beat"><p class="beat-line">Cells.</p></div>
+    <div class="beat"><p class="beat-line">Molecules.</p></div>
+    <div class="beat"><p class="beat-line">Atoms.</p></div>
+    <div class="beat"><p class="beat-line">Atoms are almost entirely empty space.</p></div>
+    <div class="beat title-beat">
+      <h2><span class="script-cap">T</span>he line you drew is not there.</h2>
+    </div>
+  </section>
+
+  <!-- 03 THE BREATH -->
+  <section id="breath" class="chapter" aria-label="The Breath — Breathe in">
+    <div class="beat title-beat">
+      <p class="eyebrow">03 &middot; The Breath</p>
+      <h2><span class="script-cap">B</span>reathe in.</h2>
+    </div>
+    <div class="beat"><p class="beat-line">Scroll to expand. Scroll back to release.</p></div>
+    <div class="beat breath-controls-beat">
+      <p class="beat-line">Move your pointer to explore the form.</p>
+      <div class="breath-controls">
+        <button id="pause-motion" type="button" aria-pressed="false">Pause motion</button>
+        <button id="stop-rotation" type="button" aria-pressed="false">Stop rotation</button>
+      </div>
+    </div>
+    <div class="forest" role="img" aria-label="A misty conifer forest">
+      <p class="forest-caption">The air you breathe came from distant forests.</p>
+    </div>
+    <div class="beat"><p class="beat-line">Breathe out.</p></div>
+    <div class="beat"><p class="beat-line">Someone, somewhere, breathes it in.</p></div>
+  </section>
+
+  <!-- 04 THE WATER -->
+  <section id="water" class="chapter" aria-label="The Water — More than half of you is water">
+    <div class="beat title-beat">
+      <p class="eyebrow">04 &middot; The Water</p>
+      <h2><span class="script-cap">M</span>ore than half of you is water.</h2>
+    </div>
+    <div class="beat"><p class="beat-line">Last year, this water was rain.</p></div>
+    <div class="beat"><p class="beat-line">Before that, a river.</p></div>
+    <div class="beat"><p class="beat-line">The river flows on.</p></div>
+  </section>
+
+  <!-- 05 THE STARS -->
+  <section id="stars" class="chapter" aria-label="The Stars — Elements in the body">
+    <div class="beat title-beat">
+      <p class="eyebrow">05 &middot; The Stars</p>
+      <h2><span class="script-cap">E</span>lements in the body.</h2>
+    </div>
+    <div class="beat"><p class="beat-line">Iron in your blood. Calcium in your bones.</p></div>
+    <div class="beat"><p class="beat-line">Oxygen, borrowed from the stars.</p></div>
+    <div class="beat title-beat">
+      <h2><span class="script-cap">Y</span>ou are the universe, for a while, in this shape.</h2>
+    </div>
+  </section>
+
+  <!-- 06 THE WEB -->
+  <section id="web" class="chapter" aria-label="The Web — Same pattern, every scale">
+    <div class="beat title-beat">
+      <p class="eyebrow">06 &middot; The Web</p>
+      <h2><span class="script-cap">S</span>ame pattern, every scale.</h2>
+    </div>
+    <div class="beat web-phase"><p class="beat-line">A neuron.</p></div>
+    <div class="beat web-phase"><p class="beat-line">Fungal threads.</p></div>
+    <div class="beat web-phase"><p class="beat-line">Galaxies.</p></div>
+    <div class="beat title-beat">
+      <h2><span class="script-cap">N</span>othing stands alone. Everything is held by everything else.</h2>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing" aria-label="Closing — a swirling galaxy">
+    <div class="closing-inner">
+      <a class="cta ghost" href="#hero">Begin again <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
