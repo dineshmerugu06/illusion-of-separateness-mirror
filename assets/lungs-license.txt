@@ -1,0 +1,6 @@
+Lungs - normal study
+Author: valchanov (https://sketchfab.com/valchanov)
+Source: https://sketchfab.com/3d-models/lungs-normal-study-79149850d98842f981a1c60e7498413b
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Adaptations: normalized scale, translucent X-ray material, animated breathing deformation, particle environment.

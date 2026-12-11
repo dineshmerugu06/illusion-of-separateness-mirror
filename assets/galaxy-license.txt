@@ -1,0 +1,7 @@
+Need some space? — Loïc Norgeot
+https://sketchfab.com/norgeotloic
+https://sketchfab.com/3d-models/need-some-space-d6521362b37b48e3a82bce4911409303
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Adaptations: point-cloud centering, scale, viewing orientation, device sampling,
+particle shader, differential swirling animation, and scroll-driven transitions. Original vertex colors retained.

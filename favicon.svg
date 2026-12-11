@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Illusion of Separateness">
+  <defs>
+    <linearGradient id="blue" x1="10" y1="14" x2="30" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8e4f2"/>
+      <stop offset=".42" stop-color="#3f9be8"/>
+      <stop offset="1" stop-color="#173f9c"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="54" y1="14" x2="34" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset=".42" stop-color="#f58a2e"/>
+      <stop offset="1" stop-color="#8e3210"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05090d"/>
+  <path d="M29 9.2A23 23 0 0 0 29 54.8Z" fill="url(#blue)"/>
+  <path d="M35 9.2A23 23 0 0 1 35 54.8Z" fill="url(#orange)"/>
+  <path d="M32 22C32.5 29 35 31.5 42 32 35 32.5 32.5 35 32 42 31.5 35 29 32.5 22 32 29 31.5 31.5 29 32 22Z" fill="#fff"/>
+</svg>
